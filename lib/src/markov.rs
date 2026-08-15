@@ -138,9 +138,9 @@ impl Default for MarkovBuilder {
 impl MarkovBuilder {
     #[must_use]
     pub fn new() -> Self {
-        let mut leaner = AdaBoost::new(0.01, 100, 1);
-        leaner.parse_model_content(MODEL).unwrap();
-        Self::from_segmenter(Segmenter::new(Language::Japanese, Some(leaner)))
+        let mut learner = AdaBoost::new(0.01, 100);
+        learner.load_model_from_reader(MODEL).unwrap();
+        Self::from_segmenter(Segmenter::with_learner(Language::Japanese, learner))
     }
 
     #[must_use]
