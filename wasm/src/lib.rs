@@ -43,10 +43,7 @@ pub fn set_starting_word(starting_word: String) -> bool {
     } else {
         Some(starting_word)
     };
-    if MODEL.lock().unwrap().set_start(token).is_err() {
-        return false;
-    }
-    true
+    MODEL.lock().unwrap().set_start(token).is_ok()
 }
 
 #[wasm_bindgen]
