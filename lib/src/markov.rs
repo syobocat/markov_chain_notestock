@@ -8,14 +8,14 @@ use std::{fs::File, io::Write, path::Path};
 
 use anyhow::Context;
 use fxhash::FxHashMap;
-use litsea::{Model, Segmenter};
 use rand::seq::IndexedRandom;
 use rkyv::{Archive, Deserialize, Serialize, rancor};
+use vaporetto::{Model, Predictor, Sentence};
 
-const MODEL: &[u8] = include_bytes!("../assets/japanese.model");
+const MODEL: &[u8] = include_bytes!("../assets/bccwj-luw.model");
 
 pub struct MarkovBuilder {
-    segmenter: Segmenter,
+    predictor: Predictor,
     model: MarkovModel,
 }
 
@@ -138,24 +138,26 @@ impl Default for MarkovBuilder {
 impl MarkovBuilder {
     #[must_use]
     pub fn new() -> Self {
-        let model = Model::from_bytes(MODEL).unwrap();
-        let segmenter = Segmenter::new(model);
-        Self::from_segmenter(segmenter)
+        let model = Model::read_slice(MODEL).unwrap().0;
+        let predictor = Predictor::new(model, false).unwrap();
+        Self::from_predictor(predictor)
     }
 
     #[must_use]
-    pub fn from_segmenter(segmenter: Segmenter) -> Self {
+    pub fn from_predictor(predictor: Predictor) -> Self {
         Self {
-            segmenter,
+            predictor,
             model: FxHashMap::default(),
         }
     }
 
     pub fn learn_one(&mut self, text: &str) {
-        let tokenized = self.segmenter.segment(text);
-        let tokens = tokenized
-            .into_iter()
-            .map(Token::Word)
+        let mut s = Sentence::default();
+        _ = s.update_raw(text); // Ignore errors
+        self.predictor.predict(&mut s);
+        let tokens = s
+            .iter_tokens()
+            .map(|t| Token::Word(t.surface().to_owned()))
             .chain(std::iter::once(Token::Eos));
 
         let mut prev = Token::Bos;

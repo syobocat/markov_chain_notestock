@@ -12,13 +12,13 @@ license.workspace = true
 [dependencies]
 anyhow = "1.0.105"
 fxhash = "0.2.1"
-litsea = { git = "https://github.com/mosuka/litsea.git", version = "0.20.0" }
 nanohtml2text = "0.3.0"
 rand = "0.10.5"
 regex = { version = "1.13.2", default-features = false, features = ["perf", "std"] }
 rkyv = "0.8.18"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.158"
+vaporetto = { version = "0.7.0", default-features = false, features = ["cache-type-score", "charwise-pma", "fix-weight-length"] }
 zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
 
 [lints]
