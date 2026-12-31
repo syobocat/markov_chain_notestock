@@ -10,16 +10,16 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-anyhow = "1.0.98"
+anyhow = "1.0.105"
 fxhash = "0.2.1"
-litsea = "0.11.0"
-nanohtml2text = "0.2.1"
-rand = "0.10.0"
-regex = { version = "1.11.1", default-features = false, features = ["perf", "std"] }
-rkyv = "0.8.13"
-serde = { version = "1.0.219", features = ["derive"] }
-serde_json = "1.0.140"
-zip = { version = "8.1.0", default-features = false, features = ["deflate"] }
+litsea = "0.20.0"
+nanohtml2text = "0.3.0"
+rand = "0.10.5"
+regex = { version = "1.13.2", default-features = false, features = ["perf", "std"] }
+rkyv = "0.8.18"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
 
 [lints]
 workspace = true
