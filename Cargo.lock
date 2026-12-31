@@ -219,8 +219,7 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 [[package]]
 name = "litsea"
 version = "0.20.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6dfeb81f778bbc2c71dbc97bd6a7bdd1e1ea76ec8443ae47d1557bf9e7bd099"
+source = "git+https://github.com/mosuka/litsea.git#8c7ab849264096d697b4b39dc9a4c1a9ca37ef56"
 dependencies = [
  "rustc-hash",
  "thiserror",

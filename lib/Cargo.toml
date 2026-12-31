@@ -12,7 +12,7 @@ license.workspace = true
 [dependencies]
 anyhow = "1.0.105"
 fxhash = "0.2.1"
-litsea = "0.20.0"
+litsea = { git = "https://github.com/mosuka/litsea.git", version = "0.20.0" }
 nanohtml2text = "0.3.0"
 rand = "0.10.5"
 regex = { version = "1.13.2", default-features = false, features = ["perf", "std"] }

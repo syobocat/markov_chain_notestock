@@ -8,11 +8,11 @@ use std::{fs::File, io::Write, path::Path};
 
 use anyhow::Context;
 use fxhash::FxHashMap;
-use litsea::{adaboost::AdaBoost, language::Language, segmenter::Segmenter};
+use litsea::{Model, Segmenter};
 use rand::seq::IndexedRandom;
 use rkyv::{Archive, Deserialize, Serialize, rancor};
 
-const MODEL: &[u8] = include_bytes!("../assets/JEITA_Genpaku_ChaSen_IPAdic.model");
+const MODEL: &[u8] = include_bytes!("../assets/japanese.model");
 
 pub struct MarkovBuilder {
     segmenter: Segmenter,
@@ -138,9 +138,9 @@ impl Default for MarkovBuilder {
 impl MarkovBuilder {
     #[must_use]
     pub fn new() -> Self {
-        let mut learner = AdaBoost::new(0.01, 100);
-        learner.load_model_from_reader(MODEL).unwrap();
-        Self::from_segmenter(Segmenter::with_learner(Language::Japanese, learner))
+        let model = Model::from_bytes(MODEL).unwrap();
+        let segmenter = Segmenter::new(model);
+        Self::from_segmenter(segmenter)
     }
 
     #[must_use]
